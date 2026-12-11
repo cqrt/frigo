@@ -99,7 +99,8 @@
     <string name="settings_home_assistant_off">Não configurado</string>
     <string name="settings_home_assistant_note">Configure uma vez, e todos os servidores no Frigo o usam.</string>
 
-    <string name="settings_cameras">Câmeras</string>
+    <string name="settings_camera_config">Configuração das câmeras</string>
+    <string name="settings_device">Este dispositivo</string>
     <string name="settings_cameras_stale">Seu servidor não está respondendo. Estas são as câmeras que o celular leu por último, %1$s.</string>
     <string name="settings_cameras_offline">Seu servidor não está respondendo, então não dá para ler as câmeras.</string>
     <string name="settings_no_cameras">Nenhuma câmera visível para esta conta.</string>
@@ -274,7 +275,7 @@
     <string name="alerts_no_alert_objects">Nenhuma câmera tem objetos de alerta, então nada vai avisar.</string>
     <string name="alerts_watching_detections">%1$s para detecções. Novos eventos chegam conforme acontecem.</string>
     <string name="alerts_only_objects">É a sua lista de objetos que impede qualquer aviso. Mude-a em Ajustes, Só estes objetos.</string>
-    <string name="alerts_all_cameras_hidden">Todas as câmeras que avisariam estão desligadas neste telefone, então nada vai avisar. Ligue uma de volta em Ajustes, Câmeras.</string>
+    <string name="alerts_all_cameras_hidden">Todas as câmeras que avisariam estão desligadas neste telefone, então nada vai avisar. Ligue uma de volta em Ajustes, Este dispositivo.</string>
 
     <!-- What it says when something will: the cameras, the objects, and the connection. -->
     <plurals name="alerts_cameras">
@@ -344,7 +345,7 @@
 
     <!-- When there is nothing to show. -->
     <string name="cam_no_cameras">Nenhuma câmera está ligada no Frigate.</string>
-    <string name="cam_none_shown">Todas as câmeras estão desligadas neste telefone. Ligue uma de volta em Ajustes, Câmeras.</string>
+    <string name="cam_none_shown">Todas as câmeras estão desligadas neste telefone. Ligue uma de volta em Ajustes, Este dispositivo.</string>
     <string name="cam_try_again">Tentar de novo</string>
 
     <!-- ===== lists ===== -->

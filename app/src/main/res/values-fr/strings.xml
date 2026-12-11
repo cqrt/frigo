@@ -99,7 +99,8 @@
     <string name="settings_home_assistant_off">Non configuré</string>
     <string name="settings_home_assistant_note">Configurez-le une fois, et tous les serveurs de Frigo l\'utilisent.</string>
 
-    <string name="settings_cameras">Caméras</string>
+    <string name="settings_camera_config">Configuration des caméras</string>
+    <string name="settings_device">Cet appareil</string>
     <string name="settings_cameras_stale">Votre serveur ne répond pas. Voici les caméras que votre téléphone a lues en dernier, %1$s.</string>
     <string name="settings_cameras_offline">Votre serveur ne répond pas, donc les caméras ne peuvent pas être lues.</string>
     <string name="settings_no_cameras">Aucune caméra visible pour ce compte.</string>
@@ -274,7 +275,7 @@
     <string name="alerts_no_alert_objects">Aucune caméra n\'a d\'objets d\'alerte, donc rien ne vous préviendra.</string>
     <string name="alerts_watching_detections">%1$s pour les détections. Les nouveaux événements arrivent au fur et à mesure.</string>
     <string name="alerts_only_objects">C\'est votre liste d\'objets qui empêche tout signal. Modifiez-la dans Réglages, Seulement ces objets.</string>
-    <string name="alerts_all_cameras_hidden">Toutes les caméras qui sonneraient sont désactivées sur ce téléphone, donc rien ne sonnera. Réactivez-en une dans Réglages, Caméras.</string>
+    <string name="alerts_all_cameras_hidden">Toutes les caméras qui sonneraient sont désactivées sur ce téléphone, donc rien ne sonnera. Réactivez-en une dans Réglages, Cet appareil.</string>
 
     <!-- Ce qu'elle dit quand quelque chose sonnera : les caméras, les objets, et la connexion. -->
     <plurals name="alerts_cameras">
@@ -344,7 +345,7 @@
 
     <!-- Quand il n'y a rien à montrer. -->
     <string name="cam_no_cameras">Aucune caméra n\'est activée dans Frigate.</string>
-    <string name="cam_none_shown">Toutes les caméras sont désactivées sur ce téléphone. Réactivez-en une dans Réglages, Caméras.</string>
+    <string name="cam_none_shown">Toutes les caméras sont désactivées sur ce téléphone. Réactivez-en une dans Réglages, Cet appareil.</string>
     <string name="cam_try_again">Réessayer</string>
 
     <!-- ===== lists ===== -->

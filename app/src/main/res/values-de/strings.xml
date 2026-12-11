@@ -100,7 +100,8 @@
     <string name="settings_home_assistant_off">Nicht eingerichtet</string>
     <string name="settings_home_assistant_note">Einmal einrichten, und alle Server in Frigo nutzen es.</string>
 
-    <string name="settings_cameras">Kameras</string>
+    <string name="settings_camera_config">Kamera-Konfiguration</string>
+    <string name="settings_device">Dieses Gerät</string>
     <string name="settings_cameras_stale">Dein Server antwortet nicht. Das sind die Kameras, die dein Handy zuletzt gelesen hat, %1$s.</string>
     <string name="settings_cameras_offline">Dein Server antwortet nicht, also lassen sich die Kameras nicht lesen.</string>
     <string name="settings_no_cameras">Keine Kamera für dieses Konto sichtbar.</string>
@@ -275,7 +276,7 @@
     <string name="alerts_no_alert_objects">Keine Kamera hat Alarm-Objekte, also wird nichts gemeldet.</string>
     <string name="alerts_watching_detections">%1$s für Erkennungen. Neue Ereignisse kommen, sobald sie passieren.</string>
     <string name="alerts_only_objects">Deine Objektliste ist der Grund, warum nichts piept. Ändere sie in Einstellungen, Nur diese Objekte.</string>
-    <string name="alerts_all_cameras_hidden">Alle Kameras, die melden würden, sind auf diesem Telefon ausgeschaltet, also piept nichts. Schalte eine unter Einstellungen, Kameras wieder ein.</string>
+    <string name="alerts_all_cameras_hidden">Alle Kameras, die melden würden, sind auf diesem Telefon ausgeschaltet, also piept nichts. Schalte eine unter Einstellungen, Dieses Gerät wieder ein.</string>
 
     <!-- Was sie sagt, wenn etwas piept: die Kameras, die Objekte und die Verbindung. -->
     <plurals name="alerts_cameras">
@@ -345,7 +346,7 @@
 
     <!-- Wenn es nichts zu zeigen gibt. -->
     <string name="cam_no_cameras">In Frigate ist keine Kamera an.</string>
-    <string name="cam_none_shown">Alle Kameras sind auf diesem Telefon ausgeschaltet. Schalte eine unter Einstellungen, Kameras wieder ein.</string>
+    <string name="cam_none_shown">Alle Kameras sind auf diesem Telefon ausgeschaltet. Schalte eine unter Einstellungen, Dieses Gerät wieder ein.</string>
     <string name="cam_try_again">Nochmal</string>
 
     <!-- ===== lists ===== -->

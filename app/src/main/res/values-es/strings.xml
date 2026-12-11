@@ -99,7 +99,8 @@
     <string name="settings_home_assistant_off">Sin configurar</string>
     <string name="settings_home_assistant_note">Configúralo una vez y todos los servidores de Frigo lo usan.</string>
 
-    <string name="settings_cameras">Cámaras</string>
+    <string name="settings_camera_config">Configuración de cámaras</string>
+    <string name="settings_device">Este dispositivo</string>
     <string name="settings_cameras_stale">Tu servidor no responde. Estas son las cámaras que tu teléfono leyó por última vez, %1$s.</string>
     <string name="settings_cameras_offline">Tu servidor no responde, así que no se pueden leer las cámaras.</string>
     <string name="settings_no_cameras">Ninguna cámara visible para esta cuenta.</string>
@@ -274,7 +275,7 @@
     <string name="alerts_no_alert_objects">Ninguna cámara tiene objetos de alerta, así que no avisará nada.</string>
     <string name="alerts_watching_detections">%1$s para detecciones. Los eventos nuevos llegan según pasan.</string>
     <string name="alerts_only_objects">Tu lista de objetos es la razón de que no avise nada. Cámbiala en Ajustes, Solo estos objetos.</string>
-    <string name="alerts_all_cameras_hidden">Todas las cámaras que avisarían están desactivadas en este teléfono, así que no avisará nada. Vuelve a activar una en Ajustes, Cámaras.</string>
+    <string name="alerts_all_cameras_hidden">Todas las cámaras que avisarían están desactivadas en este teléfono, así que no avisará nada. Vuelve a activar una en Ajustes, Este dispositivo.</string>
 
     <!-- Lo que dice cuando algo sí: las cámaras, los objetos y la conexión. -->
     <plurals name="alerts_cameras">
@@ -344,7 +345,7 @@
 
     <!-- Cuando no hay nada que mostrar. -->
     <string name="cam_no_cameras">No hay cámaras activadas en Frigate.</string>
-    <string name="cam_none_shown">Todas las cámaras están desactivadas en este teléfono. Vuelve a activar una en Ajustes, Cámaras.</string>
+    <string name="cam_none_shown">Todas las cámaras están desactivadas en este teléfono. Vuelve a activar una en Ajustes, Este dispositivo.</string>
     <string name="cam_try_again">Reintentar</string>
 
     <!-- ===== lists ===== -->
