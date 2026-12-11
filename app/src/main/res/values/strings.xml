@@ -100,7 +100,8 @@
     <string name="settings_home_assistant_off">Not set up</string>
     <string name="settings_home_assistant_note">Set it up once, and every server in Frigo uses it.</string>
 
-    <string name="settings_cameras">Cameras</string>
+    <string name="settings_camera_config">Camera Configuration</string>
+    <string name="settings_device">This device</string>
     <string name="settings_cameras_stale">Your server isn\'t answering. These are the cameras your phone last read, %1$s.</string>
     <string name="settings_cameras_offline">Your server isn\'t answering, so the cameras can\'t be read.</string>
     <string name="settings_no_cameras">No camera this account can see.</string>
@@ -275,7 +276,7 @@
     <string name="alerts_no_alert_objects">No camera has any alert objects, so nothing will notify.</string>
     <string name="alerts_watching_detections">%1$s for detections. New events arrive as they happen.</string>
     <string name="alerts_only_objects">Your list of objects is why nothing will notify. Change it in Settings, Only these objects.</string>
-    <string name="alerts_all_cameras_hidden">Every camera that would notify is turned off on this phone, so nothing will notify. Turn one back on in Settings, Cameras.</string>
+    <string name="alerts_all_cameras_hidden">Every camera that would notify is turned off on this phone, so nothing will notify. Turn one back on in Settings, under This device.</string>
 
     <!-- What it says when something will: the cameras, the objects, and the connection. -->
     <plurals name="alerts_cameras">
@@ -345,7 +346,7 @@
 
     <!-- When there is nothing to show. -->
     <string name="cam_no_cameras">No cameras are turned on in Frigate.</string>
-    <string name="cam_none_shown">Every camera is turned off on this phone. Turn one back on in Settings, Cameras.</string>
+    <string name="cam_none_shown">Every camera is turned off on this phone. Turn one back on in Settings, under This device.</string>
     <string name="cam_try_again">Try again</string>
 
     <!-- ===== lists ===== -->

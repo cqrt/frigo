@@ -8,6 +8,11 @@ released, so the notes are never left to memory.
 One line per change, in a sentence you'd say out loud. Anything you'd have to
 explain, leave out.
 
+## 0.25.5
+
+- Settings splits its cameras in two: **Camera Configuration**, where a camera opens its own settings, and **This device**, where the switch turns a camera off here and a held row moves it.
+- A camera turned off here stays on both cards, marked **Hidden**, with its switch as the way back.
+
 ## 0.25.4
 
 - With notifications off, the rest of the Notifications card is greyed out and doesn't take a tap.

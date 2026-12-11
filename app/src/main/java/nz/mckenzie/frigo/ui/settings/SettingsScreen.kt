@@ -81,7 +81,6 @@ import kotlinx.coroutines.withContext
 import nz.mckenzie.frigo.BuildConfig
 import nz.mckenzie.frigo.R
 import nz.mckenzie.frigo.data.Camera
-import nz.mckenzie.frigo.data.CameraState
 import nz.mckenzie.frigo.data.CameraSwitchPage
 import nz.mckenzie.frigo.data.FrigoRepository
 import nz.mckenzie.frigo.data.LastSave
@@ -716,10 +715,9 @@ fun SettingsScreen(
                 Note(text = stringResource(R.string.settings_home_assistant_note))
             }
 
-            // Every camera the server has, including the ones this phone turned off:
-            // the switch is the way back, so a hidden camera stays on the list with
-            // its name read quietly and a line saying so.
-            Group(stringResource(R.string.settings_cameras)) {
+            // The server's cameras, one line each. Nothing about this device sits
+            // beside them: a line is the way into what that camera does.
+            Group(stringResource(R.string.settings_camera_config)) {
                 val stale = switches?.readAt
                 when {
                     stale != null -> Note(
@@ -734,40 +732,58 @@ fun SettingsScreen(
                 }
                 rows.forEachIndexed { index, camera ->
                     if (index > 0) CardDivider()
-                    // Keyed by the camera rather than by its place in the list: a row
-                    // that changes places mid-drag keeps its composition, and with it
-                    // the gesture the finger is making.
-                    key(camera.name) {
-                        val dragging = held == camera.name
-                        CameraRow(
-                            title = camera.title,
-                            state = switches?.cameraState(context, camera.name),
-                            hidden = list.hides(camera.name),
-                            dragging = dragging,
-                            onOpen = { onOpenCamera(camera.name) },
-                            onShow = { on ->
-                                scope.launch { repository.setCameraShown(camera.name, on) }
-                            },
-                            onMeasured = { heights[camera.name] = it },
-                            drag = Modifier.cameraDrag(
-                                camera = camera.name,
-                                offset = { if (held == camera.name) drift else 0f },
-                                rows = { rows },
-                                heightOf = { heights[it] ?: 0f },
-                                onHold = { held = it },
-                                onDrift = { drift = it },
-                                onShuffle = { rows = it },
-                                onAbandon = { rows = list.all(cameras) },
-                                onDrop = { moved, to ->
-                                    // Read as the drop happens, not as the row was built:
-                                    // the cameras arrive after the first look at this page.
-                                    val before = list.all(cameras).map { it.name }
-                                    if (before.indexOf(moved) != to) {
-                                        scope.launch { repository.moveCamera(moved, to, before) }
-                                    }
+                    val state = switches?.cameraState(context, camera.name)
+                    Item(
+                        icon = FrigoIcons.Camera,
+                        title = camera.title,
+                        supporting = state?.said,
+                        colour = if (state?.somethingOff == true) attention() else null,
+                        onClick = { onOpenCamera(camera.name) },
+                        trailing = { OpenMark() },
+                    )
+                }
+            }
+
+            // This device's own list: which of those cameras it shows, and the order
+            // it shows them in. A camera turned off here keeps recording on the
+            // server, so it stays on both lists with its name read quietly.
+            if (rows.isNotEmpty()) {
+                Group(stringResource(R.string.settings_device)) {
+                    rows.forEachIndexed { index, camera ->
+                        if (index > 0) CardDivider()
+                        // Keyed by the camera rather than by its place in the list: a row
+                        // that changes places mid-drag keeps its composition, and with it
+                        // the gesture the finger is making.
+                        key(camera.name) {
+                            val dragging = held == camera.name
+                            CameraRow(
+                                title = camera.title,
+                                hidden = list.hides(camera.name),
+                                dragging = dragging,
+                                onShow = { on ->
+                                    scope.launch { repository.setCameraShown(camera.name, on) }
                                 },
-                            ),
-                        )
+                                onMeasured = { heights[camera.name] = it },
+                                drag = Modifier.cameraDrag(
+                                    camera = camera.name,
+                                    offset = { if (held == camera.name) drift else 0f },
+                                    rows = { rows },
+                                    heightOf = { heights[it] ?: 0f },
+                                    onHold = { held = it },
+                                    onDrift = { drift = it },
+                                    onShuffle = { rows = it },
+                                    onAbandon = { rows = list.all(cameras) },
+                                    onDrop = { moved, to ->
+                                        // Read as the drop happens, not as the row was built:
+                                        // the cameras arrive after the first look at this page.
+                                        val before = list.all(cameras).map { it.name }
+                                        if (before.indexOf(moved) != to) {
+                                            scope.launch { repository.moveCamera(moved, to, before) }
+                                        }
+                                    },
+                                ),
+                            )
+                        }
                     }
                 }
             }
@@ -1206,21 +1222,20 @@ private fun displayName(context: Context, place: Uri): String? =
         }
 
 /**
- * One camera on the manage list: a grip, the camera, a switch that turns it off on
- * this phone, and the chevron into its own page.
+ * One camera on this device's list: a grip, the camera, and a switch that turns it
+ * off on this phone. Nothing else sits in the row, because the row is not a way in:
+ * what that camera does is on the card above.
  *
- * The name reads quieter while it is turned off, and the line under it says so
- * rather than naming which of Frigate's switches are off: a camera you have hidden
- * is one you have decided not to think about.
+ * The name reads quieter while it is turned off, and the line under it says so. A
+ * camera you have hidden is one you have decided not to think about, so the row
+ * says that and nothing else about it.
  */
 @Composable
 private fun CameraRow(
     title: String,
-    state: CameraState?,
     hidden: Boolean,
     dragging: Boolean,
     drag: Modifier,
-    onOpen: () -> Unit,
     onShow: (Boolean) -> Unit,
     onMeasured: (Float) -> Unit,
 ) {
@@ -1242,14 +1257,8 @@ private fun CameraRow(
         Item(
             icon = FrigoIcons.Camera,
             title = title,
-            supporting = if (hidden) {
-                stringResource(R.string.settings_camera_hidden)
-            } else {
-                state?.said
-            },
-            colour = if (!hidden && state?.somethingOff == true) attention() else null,
+            supporting = if (hidden) stringResource(R.string.settings_camera_hidden) else null,
             titleColour = if (hidden) MaterialTheme.colorScheme.onSurfaceVariant else null,
-            onClick = onOpen,
             leading = {
                 Icon(
                     imageVector = FrigoIcons.Grip,
@@ -1259,13 +1268,7 @@ private fun CameraRow(
                 )
             },
             trailing = {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Switch(checked = !hidden, onCheckedChange = onShow)
-                    OpenMark()
-                }
+                Switch(checked = !hidden, onCheckedChange = onShow)
             },
         )
     }

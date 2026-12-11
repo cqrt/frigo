@@ -122,9 +122,10 @@ tiles live. Under notifications sit **Detections**, **Only these objects**, the
 list this phone narrows its alerts by, then **People to ignore**, the names it
 stays quiet about, then **Quiet times**, the hours it keeps quiet and the cameras
 it keeps quiet.
-Under **Cameras** is every camera your server has, in the order
-this phone shows them. A switch there turns one off on this phone. Hold a row and
-drag it to move it, and tap one for its own page, where its name here is set.
+Under **Camera Configuration** is every camera your server has, and tapping one
+opens its own page. Under **This device** the same cameras are listed again, in the
+order this phone shows them, with a switch on each. Turn one off and it leaves the
+app. Hold a row there and drag it to move it.
 There's a link to the phone's battery settings, because that's
 where you stop Android shutting Frigo down. Under Privacy, **Lock Frigo** asks
 for your fingerprint, or your phone's PIN, before the app opens. It asks each
@@ -486,7 +487,7 @@ with the two times left as they are.
 None of this reaches your server. Its notifications page, and any other phone,
 are unchanged.
 
-A camera turned off in Settings, Cameras, doesn't notify here either. That list is
+A camera turned off in Settings, under This device, doesn't notify here either. That list is
 this phone's own, so your server and its other phones still hear it. Turn every
 camera off and the watching line says why nothing will notify, rather than counting
 cameras that can't reach you.
@@ -607,7 +608,7 @@ page shows that list; changing anything there gives that camera a list of its ow
 A camera turned off on this phone isn't in that list. It's one you've stopped
 watching, so it's not one to set up either, and your server keeps its settings for
 the day you turn it back on. With all of them off the page says so and points at
-Settings, Cameras.
+Settings, under This device.
 
 These are Frigate's settings rather than the app's. They live in its own settings
 file and the server's web page shows the same values. An admin account can change
@@ -615,9 +616,10 @@ them and anyone signed in can look.
 
 ## What each camera does
 
-Settings lists your cameras. Tap one for eight switches: object detection, motion
-detection, recording, snapshots, audio detection, birdseye, face recognition and
-license plate recognition. Each one belongs to that camera alone.
+The Camera Configuration card in Settings lists your cameras. Tap one for eight
+switches: object detection, motion detection, recording, snapshots, audio detection,
+birdseye, face recognition and license plate recognition. Each one belongs to that
+camera alone.
 
 Under each name it says what those switches come to, either **Everything on** or the
 names of what's off. A camera with recording off doesn't need opening to find out.
@@ -636,10 +638,10 @@ An admin account can change these and anyone signed in can look.
 
 ## Turning a camera off, and naming it
 
-The Cameras list in Settings has a switch on every camera. Turn one off and it
+Under **This device** in Settings, every camera has a switch. Turn one off and it
 leaves this phone: the Cameras tab, the strip of other cameras under a picture, the
 chips on Review and Explore, and the camera list on Alerts and detections. It stops
-alerting you, too. It's marked **Hidden** on the list, and the switch is the way
+alerting you, too. It's marked **Hidden** on that list, and the switch is the way
 back.
 
 Your server is untouched. It records what it always recorded, and your other phones
@@ -647,10 +649,11 @@ are told what they were always told. The eight switches on the camera's page are
 still Frigate's, so turning a camera off here is never a way to change what the
 server does. A hidden camera opened from an alert still works, picture and bar.
 
-Hold a row and drag it, and the cameras sit in that order from then on. Tap one for
-its own page, where **Name** sets what this phone calls it. That name is used here
-and nowhere else: your server keeps its own, and every address behind the screen is
-still built from it. **Use the server's name** puts it back.
+Hold a row there and drag it, and the cameras sit in that order from then on.
+**Name** is on the camera's own page, on the card above, and it sets what this phone
+calls that camera. That name is used here and nowhere else: your server keeps its
+own, and every address behind the screen is still built from it. **Use the server's
+name** puts it back.
 
 All of it belongs to the server you're signed in to, and to your username on it. So
 two servers on the phone keep two lists, and two people on one server keep their

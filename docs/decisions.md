@@ -2,6 +2,31 @@
 
 Why the app is built the way it is. Things that were tried, rejected, or measured.
 
+## Settings has a camera card and a device card
+
+The Cameras card in Settings was doing two jobs. A row opened the camera's own page,
+where its eight switches and its name live, and the same row carried a switch that
+turned the camera off on this phone. Holding the row moved it in the list. A row
+that opens a page and a row that sets something are read differently, and a chevron
+beside a camera you had turned off said the row went somewhere you were not
+thinking about.
+
+So the work is split in two. **Camera Configuration** lists the server's cameras and
+nothing else: a tap opens that camera, and the line under the name says what its
+switches come to. **This device** lists the same cameras with a switch and a grip,
+and no chevron, because nothing there opens. A camera turned off on this phone is
+still a camera on the server, so it stays on both cards, its name read quietly on
+the second.
+
+Rejected: dimming the row of a camera that is off. Every one of those rows carries
+the switch that turns it back on, so the thing you need and the thing dimmed sit in
+the same row, and the row reads as broken. The Notifications card dims because the
+Enable row it waits on is a different row. Also rejected: dropping the chevron and
+keeping the tap, which is a row that opens with nothing saying so.
+
+The two strings that point back here, `cam_none_shown` and
+`alerts_all_cameras_hidden`, now say Settings, under This device.
+
 ## A clip's pinch is the camera's pinch, and the clip's bar is drawn by the app
 
 The gesture lives in one place, `ui/components/Zoomable.kt`, which the live picture

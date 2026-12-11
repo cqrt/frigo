@@ -77,7 +77,7 @@ class WatchStateTest {
 
         assertEquals(
             "Every camera that would notify is turned off on this phone, so nothing will notify. " +
-                "Turn one back on in Settings, Cameras.",
+                "Turn one back on in Settings, under This device.",
             text,
         )
     }
