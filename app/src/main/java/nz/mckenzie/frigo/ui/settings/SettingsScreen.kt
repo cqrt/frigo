@@ -59,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -597,76 +598,87 @@ fun SettingsScreen(
 
                 CardDivider()
 
-                // A server set up with detections alone sends no alert at all, so
-                // without this it would never notify however the phone is set. Off
-                // until you ask, so the server's own alerts stay in charge.
-                Item(
-                    icon = FrigoIcons.Motion,
-                    title = stringResource(R.string.settings_detections),
-                    supporting = stringResource(R.string.settings_detections_supporting),
-                    trailing = {
-                        Switch(
-                            checked = alerts.detections,
-                            onCheckedChange = { on -> save(alerts.copy(detections = on)) },
-                        )
-                    },
-                )
-
-                CardDivider()
-
-                Item(
-                    icon = FrigoIcons.Tag,
-                    title = stringResource(R.string.alert_objects_title),
-                    supporting = objects.said(),
-                    onClick = onOpenAlertObjects,
-                    trailing = { OpenMark() },
-                )
-
-                CardDivider()
-
-                // The list for the person rather than the object: Frigate names a
-                // face on the alert, and this phone can stay quiet about that name.
-                // A server that has learned no names has nothing to offer here.
-                if (capabilities.subLabels) {
+                // With alerts off this phone sends nothing, so the rows below have
+                // nothing to work on. They stay where they are, read quietly, and
+                // wait for the switch above.
+                val sending = alerts.on
+                Column(Modifier.alpha(if (sending) 1f else 0.38f)) {
+                    // A server set up with detections alone sends no alert at all, so
+                    // without this it would never notify however the phone is set. Off
+                    // until you ask, so the server's own alerts stay in charge.
                     Item(
-                        icon = FrigoIcons.Person,
-                        title = stringResource(R.string.alert_people_title),
-                        supporting = people.said(),
-                        onClick = onOpenAlertPeople,
+                        icon = FrigoIcons.Motion,
+                        title = stringResource(R.string.settings_detections),
+                        supporting = stringResource(R.string.settings_detections_supporting),
+                        trailing = {
+                            Switch(
+                                checked = alerts.detections,
+                                onCheckedChange = if (sending) {
+                                    { on -> save(alerts.copy(detections = on)) }
+                                } else {
+                                    null
+                                },
+                            )
+                        },
+                    )
+
+                    CardDivider()
+
+                    Item(
+                        icon = FrigoIcons.Tag,
+                        title = stringResource(R.string.alert_objects_title),
+                        supporting = objects.said(),
+                        onClick = if (sending) onOpenAlertObjects else null,
                         trailing = { OpenMark() },
                     )
 
                     CardDivider()
-                }
 
-                // Quiet without saying why would look broken. Every camera off on
-                // the server is the one thing that can silence all of them.
-                if (rules.cameras.values.none { it.notify }) {
-                    Note(
-                        text = stringResource(R.string.settings_all_cameras_off),
-                        colour = MaterialTheme.colorScheme.error,
+                    // The list for the person rather than the object: Frigate names a
+                    // face on the alert, and this phone can stay quiet about that name.
+                    // A server that has learned no names has nothing to offer here.
+                    if (capabilities.subLabels) {
+                        Item(
+                            icon = FrigoIcons.Person,
+                            title = stringResource(R.string.alert_people_title),
+                            supporting = people.said(),
+                            onClick = if (sending) onOpenAlertPeople else null,
+                            trailing = { OpenMark() },
+                        )
+
+                        CardDivider()
+                    }
+
+                    // Quiet without saying why would look broken. Every camera off on
+                    // the server is the one thing that can silence all of them.
+                    if (rules.cameras.values.none { it.notify }) {
+                        Note(
+                            text = stringResource(R.string.settings_all_cameras_off),
+                            colour = MaterialTheme.colorScheme.error,
+                        )
+                    }
+
+                    CardDivider()
+
+                    Item(
+                        icon = FrigoIcons.Quiet,
+                        title = stringResource(R.string.settings_quiet_times),
+                        supporting = quiet.said(context, System.currentTimeMillis()),
+                        onClick = if (sending) onOpenQuiet else null,
+                        trailing = { OpenMark() },
                     )
-                }
 
-                CardDivider()
+                    CardDivider()
 
-                Item(
-                    icon = FrigoIcons.Quiet,
-                    title = stringResource(R.string.settings_quiet_times),
-                    supporting = quiet.said(context, System.currentTimeMillis()),
-                    onClick = onOpenQuiet,
-                    trailing = { OpenMark() },
-                )
+                    Note(text = stringResource(R.string.settings_battery_note))
 
-                CardDivider()
-
-                Note(text = stringResource(R.string.settings_battery_note))
-
-                TextButton(
-                    onClick = { context.openBatterySettings() },
-                    modifier = Modifier.padding(start = 8.dp, bottom = 6.dp),
-                ) {
-                    Text(stringResource(R.string.settings_battery_settings))
+                    TextButton(
+                        onClick = { context.openBatterySettings() },
+                        enabled = sending,
+                        modifier = Modifier.padding(start = 8.dp, bottom = 6.dp),
+                    ) {
+                        Text(stringResource(R.string.settings_battery_settings))
+                    }
                 }
             }
 

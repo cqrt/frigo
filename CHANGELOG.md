@@ -8,6 +8,10 @@ released, so the notes are never left to memory.
 One line per change, in a sentence you'd say out loud. Anything you'd have to
 explain, leave out.
 
+## 0.25.4
+
+- With notifications off, the rest of the Notifications card is greyed out and doesn't take a tap.
+
 ## 0.25.3
 
 - The line under Home Assistant says the box is set up once for every server, and the Home Assistant page says what the light button gives you.
